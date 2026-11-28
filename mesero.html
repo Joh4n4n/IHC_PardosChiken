@@ -74,187 +74,239 @@
 
             <!-- ================= PEDIDOS ================= -->
 
-            <section id="pedidos" class="seccion activa">
+            <!-- ================= DASHBOARD DE PEDIDOS ================= -->
 
-                <div class="encabezado_pedidos">
-                    <h1>Pedidos</h1>
-                    <span>♟</span>
+<section id="pedidos" class="seccion activa">
+
+    <!-- ENCABEZADO -->
+    <div class="dashboard_encabezado">
+        <div>
+            <h1>Panel de pedidos</h1>
+            <p>Bienvenido. Aquí puedes consultar el estado de los pedidos del restaurante.</p>
+        </div>
+
+        <div class="dashboard_fecha">
+            <span>●</span> Panel de atención
+        </div>
+    </div>
+
+    <!-- INDICADORES PRINCIPALES -->
+    <div class="dashboard_indicadores">
+
+        <div class="indicador_card indicador_total">
+            <div class="indicador_icono">▣</div>
+            <div>
+                <span>Pedidos pendientes</span>
+                <strong id="totalPendientes">0</strong>
+                <small>Esperando atención</small>
+            </div>
+        </div>
+
+        <div class="indicador_card indicador_preparacion">
+            <div class="indicador_icono">♨</div>
+            <div>
+                <span>En preparación</span>
+                <strong id="totalPreparacion">0</strong>
+                <small>Pedidos en cocina</small>
+            </div>
+        </div>
+
+        <div class="indicador_card indicador_listos">
+            <div class="indicador_icono">✓</div>
+            <div>
+                <span>Pedidos listos</span>
+                <strong id="totalListos">0</strong>
+                <small>Listos para entregar</small>
+            </div>
+        </div>
+
+        <div class="indicador_card indicador_entregados">
+            <div class="indicador_icono">♧</div>
+            <div>
+                <span>Pedidos entregados</span>
+                <strong id="totalEntregados">0</strong>
+                <small>Atendidos correctamente</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRÁFICOS -->
+    <div class="dashboard_graficos">
+
+        <!-- GRÁFICO DE BARRAS -->
+        <div class="grafico_bloque">
+
+            <div class="grafico_encabezado">
+                <div>
+                    <h2>Pedidos por hora</h2>
+                    <p>Distribución de pedidos durante el día</p>
                 </div>
 
-                <p>Administra y controla los pedidos de tus clientes.</p>
+                <span class="grafico_etiqueta">Hoy</span>
+            </div>
 
-                <!-- RESUMEN -->
-                <div class="resumen_pedidos">
+            <div class="grafico_barras">
 
-                    <div class="resumen_card">
-                        <span>Pedidos pendientes</span>
-                        <strong id="totalPendientes">0</strong>
-                    </div>
-
-                    <div class="resumen_card">
-                        <span>En preparación</span>
-                        <strong id="totalPreparacion">0</strong>
-                    </div>
-
-                    <div class="resumen_card">
-                        <span>Pedidos listos</span>
-                        <strong id="totalListos">0</strong>
-                    </div>
-
+                <div class="eje_grafico">
+                    <span>20</span>
+                    <span>15</span>
+                    <span>10</span>
+                    <span>5</span>
+                    <span>0</span>
                 </div>
 
-                <!-- FILTROS -->
-                <div class="filtros_pedidos">
+                <div class="barras_contenedor">
 
-                    <button class="filtro activo" data-filtro="todos">
-                        Todos
-                    </button>
-
-                    <button class="filtro" data-filtro="Pendiente">
-                        Pendientes
-                    </button>
-
-                    <button class="filtro" data-filtro="En preparación">
-                        En preparación
-                    </button>
-
-                    <button class="filtro" data-filtro="Listo">
-                        Listos
-                    </button>
-
-                    <button class="filtro" data-filtro="Entregado">
-                        Entregados
-                    </button>
-
-                </div>
-
-                <!-- LISTA DINÁMICA DE PEDIDOS -->
-                <div class="lista_pedidos" id="listaPedidos">
-
-                    <p class="mensaje_vacio">
-                        Todavía no hay pedidos registrados.
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- ================= MESAS ================= -->
-
-            <section id="mesas" class="seccion">
-
-                <div class="encabezado_seccion">
-                    <h1>Gestión de mesas</h1>
-                    <p>Consulta la disponibilidad y administra los códigos QR.</p>
-                </div>
-
-                <!-- RESUMEN DE MESAS -->
-                <div class="resumen_mesas">
-
-                    <div class="resumen_card">
-                        <span>Disponibles</span>
-                        <strong id="mesasDisponibles">0</strong>
+                    <div class="barra_grupo">
+                        <div class="barra barra_1"></div>
+                        <span>9 AM</span>
                     </div>
 
-                    <div class="resumen_card">
-                        <span>Ocupadas</span>
-                        <strong id="mesasOcupadas">0</strong>
+                    <div class="barra_grupo">
+                        <div class="barra barra_2"></div>
+                        <span>10 AM</span>
                     </div>
 
-                    <div class="resumen_card">
-                        <span>Reservadas</span>
-                        <strong id="mesasReservadas">0</strong>
+                    <div class="barra_grupo">
+                        <div class="barra barra_3"></div>
+                        <span>11 AM</span>
                     </div>
 
-                </div>
-
-                <!-- FILTROS DE MESAS -->
-                <div class="filtros_mesas">
-
-                    <button class="filtro_mesa activo" data-filtro-mesa="todos">
-                        Todas
-                    </button>
-
-                    <button class="filtro_mesa" data-filtro-mesa="disponible">
-                        Disponibles
-                    </button>
-
-                    <button class="filtro_mesa" data-filtro-mesa="ocupada">
-                        Ocupadas
-                    </button>
-
-                    <button class="filtro_mesa" data-filtro-mesa="reservada">
-                        Reservadas
-                    </button>
-
-                </div>
-
-                <!-- MESAS DINÁMICAS -->
-                <div class="lista_mesas" id="listaMesas">
-
-                    <p class="mensaje_vacio">
-                        Cargando mesas...
-                    </p>
-
-                </div>
-
-                <!-- ADMINISTRACIÓN QR -->
-                <div class="bloque_qr">
-
-                    <h2>Códigos QR de las mesas</h2>
-
-                    <p>
-                        Cada mesa tendrá un código QR único para que
-                        los clientes puedan consultar la carta y realizar
-                        sus pedidos.
-                    </p>
-
-                    <div class="qr_controles">
-
-                        <label for="seleccionarMesaQR">
-                            Seleccionar mesa
-                        </label>
-
-                        <select id="seleccionarMesaQR">
-                            <option value="">Selecciona una mesa</option>
-                        </select>
-
-                        <button type="button" id="btnGenerarQR">
-                            Generar código QR
-                        </button>
-
+                    <div class="barra_grupo">
+                        <div class="barra barra_4"></div>
+                        <span>12 PM</span>
                     </div>
 
-                    <div id="contenedorQR" class="contenedor_qr" hidden>
-
-                        <h3 id="tituloMesaQR">Código QR</h3>
-
-                        <div id="codigoQR"></div>
-
-                        <button type="button" id="btnDescargarQR">
-                            Descargar QR
-                        </button>
-
+                    <div class="barra_grupo">
+                        <div class="barra barra_5"></div>
+                        <span>1 PM</span>
                     </div>
-                                        <!-- RESERVAS DE CLIENTES -->
-                    <div class="bloque_reservas">
 
-                        <h2>Reservas de clientes</h2>
+                    <div class="barra_grupo">
+                        <div class="barra barra_6"></div>
+                        <span>2 PM</span>
+                    </div>
 
-                        <p>Consulta las solicitudes de reserva realizadas desde el Panel Cliente.</p>
-
-                        <div id="listaReservas">
-                            <p class="mensaje_vacio">
-                                No hay reservas registradas.
-                            </p>
-                        </div>
-
+                    <div class="barra_grupo">
+                        <div class="barra barra_7"></div>
+                        <span>3 PM</span>
                     </div>
 
                 </div>
 
-            </section>
+            </div>
+
+            <div class="grafico_leyenda">
+                <span></span> Cantidad de pedidos
+            </div>
+
+        </div>
+
+
+        <!-- GRÁFICO CIRCULAR -->
+        <div class="grafico_bloque">
+
+            <div class="grafico_encabezado">
+                <div>
+                    <h2>Estado de los pedidos</h2>
+                    <p>Distribución según su estado</p>
+                </div>
+            </div>
+
+            <div class="grafico_circular_contenedor">
+
+                <div class="grafico_circular">
+                    <div class="grafico_circular_centro">
+                        <strong>100%</strong>
+                        <span>Distribución</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="leyenda_estados">
+
+                <div>
+                    <span class="punto_estado punto_pendiente"></span>
+                    Pendientes
+                    <strong>25%</strong>
+                </div>
+
+                <div>
+                    <span class="punto_estado punto_preparacion"></span>
+                    En preparación
+                    <strong>30%</strong>
+                </div>
+
+                <div>
+                    <span class="punto_estado punto_listo"></span>
+                    Listos
+                    <strong>20%</strong>
+                </div>
+
+                <div>
+                    <span class="punto_estado punto_entregado"></span>
+                    Entregados
+                    <strong>25%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GESTIÓN DE PEDIDOS -->
+    <div class="dashboard_pedidos">
+
+        <div class="pedidos_encabezado">
+            <div>
+                <h2>Pedidos recientes</h2>
+                <p>Consulta y controla los pedidos de tus clientes.</p>
+            </div>
+
+            <span class="pedidos_etiqueta">En tiempo real</span>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filtros_pedidos">
+
+            <button class="filtro activo" data-filtro="todos">
+                Todos
+            </button>
+
+            <button class="filtro" data-filtro="Pendiente">
+                Pendientes
+            </button>
+
+            <button class="filtro" data-filtro="En preparación">
+                En preparación
+            </button>
+
+            <button class="filtro" data-filtro="Listo">
+                Listos
+            </button>
+
+            <button class="filtro" data-filtro="Entregado">
+                Entregados
+            </button>
+
+        </div>
+
+        <!-- LISTA DINÁMICA -->
+        <div class="lista_pedidos" id="listaPedidos">
+
+            <p class="mensaje_vacio">
+                Todavía no hay pedidos registrados.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
 
             <!-- ================= ADMINISTRAR CARTA ================= -->

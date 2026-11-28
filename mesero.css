@@ -1679,3 +1679,585 @@ textarea:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ========================================
+   DASHBOARD PRINCIPAL - MESERO
+======================================== */
+
+.dashboard_encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard_encabezado h1 {
+    margin-bottom: 8px;
+}
+
+.dashboard_fecha {
+    padding: 10px 15px;
+    background-color: white;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    font-size: 12px;
+    color: var(--texto);
+}
+
+.dashboard_fecha span {
+    color: #25803A;
+    margin-right: 5px;
+}
+
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.dashboard_indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.indicador_card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background-color: white;
+    padding: 19px 15px;
+
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borde);
+
+    min-width: 0;
+    transition: transform 0.2s ease;
+}
+
+.indicador_card:hover {
+    transform: translateY(-3px);
+}
+
+.indicador_icono {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.indicador_card span {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.indicador_card strong {
+    display: block;
+    font-size: 25px;
+    color: var(--azul-oscuro);
+    margin-bottom: 4px;
+}
+
+.indicador_card small {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.indicador_total {
+    border-left: 4px solid var(--color-pendiente);
+}
+
+.indicador_total .indicador_icono {
+    background: var(--fondo-pendiente);
+    color: var(--color-pendiente);
+}
+
+.indicador_preparacion {
+    border-left: 4px solid var(--color-preparacion);
+}
+
+.indicador_preparacion .indicador_icono {
+    background: var(--fondo-preparacion);
+    color: var(--color-preparacion);
+}
+
+.indicador_listos {
+    border-left: 4px solid var(--color-listo);
+}
+
+.indicador_listos .indicador_icono {
+    background: var(--fondo-listo);
+    color: var(--color-listo);
+}
+
+.indicador_entregados {
+    border-left: 4px solid #547A9E;
+}
+
+.indicador_entregados .indicador_icono {
+    background: #E5EEF7;
+    color: #547A9E;
+}
+
+
+/* ========================================
+   CONTENEDOR DE GRÁFICOS
+======================================== */
+
+.dashboard_graficos {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.grafico_bloque {
+    background-color: white;
+    border-radius: 13px;
+    padding: 22px;
+
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borde);
+    min-width: 0;
+}
+
+.grafico_encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.grafico_encabezado h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.grafico_encabezado p {
+    font-size: 11px;
+}
+
+.grafico_etiqueta {
+    padding: 7px 12px;
+    background: var(--vino-suave);
+    color: var(--azul-principal);
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   GRÁFICO DE BARRAS
+======================================== */
+
+.grafico_barras {
+    height: 210px;
+    display: flex;
+    gap: 12px;
+}
+
+.eje_grafico {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    height: 180px;
+    padding-bottom: 22px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.barras_contenedor {
+    flex: 1;
+    min-width: 0;
+
+    height: 210px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+
+    border-bottom: 1px solid var(--borde);
+
+    background-image: linear-gradient(
+        to bottom,
+        transparent 24%,
+        var(--borde) 25%,
+        transparent 25.5%,
+        transparent 49%,
+        var(--borde) 50%,
+        transparent 50.5%,
+        transparent 74%,
+        var(--borde) 75%,
+        transparent 75.5%
+    );
+}
+
+.barra_grupo {
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+}
+
+.barra {
+    width: 55%;
+    max-width: 35px;
+    min-width: 9px;
+
+    background: linear-gradient(
+        180deg,
+        #A66B70,
+        #713B42
+    );
+
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+.barra:hover {
+    background: #3F1C20;
+}
+
+.barra_1 { height: 20%; }
+.barra_2 { height: 35%; }
+.barra_3 { height: 48%; }
+.barra_4 { height: 90%; }
+.barra_5 { height: 75%; }
+.barra_6 { height: 55%; }
+.barra_7 { height: 30%; }
+
+.barra_grupo span {
+    font-size: 10px;
+    color: var(--texto-secundario);
+    white-space: nowrap;
+}
+
+.grafico_leyenda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.grafico_leyenda span {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--azul-principal);
+}
+
+
+/* ========================================
+   GRÁFICO CIRCULAR
+======================================== */
+
+.grafico_circular_contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px 0 20px;
+}
+
+.grafico_circular {
+    width: 175px;
+    height: 175px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #A85C16 0% 25%,
+        #713B42 25% 55%,
+        #25803A 55% 75%,
+        #547A9E 75% 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.grafico_circular_centro {
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.grafico_circular_centro strong {
+    font-size: 25px;
+    color: var(--azul-oscuro);
+}
+
+.grafico_circular_centro span {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.leyenda_estados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.leyenda_estados div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+    min-width: 0;
+}
+
+.leyenda_estados strong {
+    color: var(--azul-oscuro);
+    margin-left: auto;
+}
+
+.punto_estado {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.punto_pendiente { background: #A85C16; }
+.punto_preparacion { background: #713B42; }
+.punto_listo { background: #25803A; }
+.punto_entregado { background: #547A9E; }
+
+
+/* ========================================
+   PEDIDOS RECIENTES
+======================================== */
+
+.dashboard_pedidos {
+    background-color: white;
+    padding: 22px;
+
+    border-radius: 13px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borde);
+}
+
+.pedidos_encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.pedidos_encabezado h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.pedidos_etiqueta {
+    background: var(--fondo-listo);
+    color: var(--color-listo);
+
+    border-radius: 20px;
+    padding: 7px 12px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .dashboard_indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard_graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media screen and (max-width: 650px) {
+
+    .dashboard_encabezado {
+        align-items: flex-start;
+        margin-bottom: 18px;
+    }
+
+    .dashboard_fecha {
+        font-size: 10px;
+    }
+
+    .dashboard_indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 15px 0;
+    }
+
+    .indicador_card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .indicador_icono {
+        width: 35px;
+        height: 35px;
+        font-size: 19px;
+    }
+
+    .indicador_card span {
+        font-size: 10px;
+    }
+
+    .indicador_card strong {
+        font-size: 22px;
+    }
+
+    .indicador_card small {
+        font-size: 9px;
+    }
+
+    .dashboard_graficos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .grafico_bloque {
+        padding: 15px 11px;
+    }
+
+    .grafico_encabezado h2 {
+        font-size: 15px;
+    }
+
+    .grafico_encabezado p {
+        font-size: 10px;
+    }
+
+    .grafico_barras {
+        height: 190px;
+        gap: 7px;
+    }
+
+    .barras_contenedor {
+        height: 190px;
+    }
+
+    .eje_grafico {
+        height: 160px;
+        padding-bottom: 22px;
+    }
+
+    .barra_grupo span {
+        font-size: 9px;
+    }
+
+    .barra {
+        width: 65%;
+    }
+
+    .grafico_circular {
+        width: 155px;
+        height: 155px;
+    }
+
+    .grafico_circular_centro {
+        width: 105px;
+        height: 105px;
+    }
+
+    .leyenda_estados {
+        gap: 12px 5px;
+    }
+
+    .leyenda_estados div {
+        font-size: 9px;
+    }
+
+    .dashboard_pedidos {
+        padding: 13px 10px;
+    }
+
+    .pedidos_encabezado h2 {
+        font-size: 16px;
+    }
+
+    .pedidos_etiqueta {
+        font-size: 9px;
+    }
+}
+
+
+/* ========================================
+   CELULARES PEQUEÑOS
+======================================== */
+
+@media screen and (max-width: 360px) {
+
+    .dashboard_indicadores {
+        gap: 6px;
+    }
+
+    .indicador_card {
+        padding: 9px 7px;
+    }
+
+    .indicador_card strong {
+        font-size: 19px;
+    }
+
+    .grafico_bloque {
+        padding: 12px 8px;
+    }
+
+    .barra_grupo span {
+        font-size: 8px;
+    }
+
+    .leyenda_estados div {
+        font-size: 8px;
+    }
+}
